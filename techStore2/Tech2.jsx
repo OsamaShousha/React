@@ -1,7 +1,7 @@
 
 
-import React from 'react'
 
+import React, { useState } from 'react';
 import ProductCard2 from './ProductCard2'
 import product from "../techStore/data.js"
 import "../techStore/tech.css"
@@ -10,20 +10,91 @@ import "../techStore/tech.css"
 
 
 const Tech2 = () => {
-     return (
-   <>
+
+const allBrands  = [...new Set(product.map(p => p.brand))];
+
+
+
+const [cartItems, setCartItems] = useState([]); //
+const [WishListed, setWishListed] = useState([]);
+const [search, setSearch] = useState("");
+const [count, setCount] = useState(0);
+const [selectedBrand, setSelectedBrand] = useState("All");
+const [sortBy, setSortBy] = useState([]);
+
+
+
+
+// const handleAddToCart = ()=>{
+//  setCartCount(prevCount => prevCount + 1);
+// }
+
+// const handleWWishListed = ()=>{
+//     setWishListed(prevItems => [...prevItems, item]);
+// }
+
+
+
+function handleAddToCart(product)
+{
+  // Check if item exists
+  const existingItem = cartItems.find(item=>{
+    return item.id === product.id});
+
+    if(existingItem)
+    {
+      setCartItems(cartItems.map(item => //[array of objects]
+        //.map will create array of objects
+        item.id === product.id ? 
+      {...item, quantity : item.quantity + 1} : item))
+    }
+    else
+      {
+      //product not there
+      // wec reat array becouse  there is map her
+      // we create variable quantity and give value 1
+      // as initialize value becouse creating item 
+      setCartItems([...cartItems, {...product, quantity : 1}])
+     }
+}
+
+
+const handleToggleWishlist = (productId) => {
+  setWishListed((prev) =>
+    prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
+  );
+};
+
+//Calculate total nummber of cart Items
+//if user click on an object so function add quantity properties
+const cartCounter = cartItems.reduce((total, item)=>{
+  return total + item.quantity 
+}, 0)
+
+const tatalPrice =  cartItems.reduce((total, item) =>{ 
+  return total + (item.price)*item.quantity}, 0);
+
+//  Min 60
+
+
+
+  // Search using filter based on Brand
+
+
+      
+const filteredProducts = product.filter((item) => {
+  const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase());
+  const matchesBrand = selectedBrand === "All" || item.brand === selectedBrand;
+  return matchesSearch && matchesBrand;
+});
+
+
 
   
+     return (
+     <div >
 
 
-
-
-
-
-
-{/* <Box>
-    <h1>Osama</h1>
-</Box> */}
 
 
 
@@ -36,7 +107,10 @@ const Tech2 = () => {
       id="searchInput"
       placeholder="Search for products..."
       aria-label="Search products"
+      value={search}
+      onChange={(e)=>setSearch(e.target.value)}
     />
+   
 
     <nav>
       <a href="#">Home</a>
@@ -45,8 +119,13 @@ const Tech2 = () => {
       <a href="#contact">Contact</a>
     </nav>
 
-    <div>👤 &nbsp; 🛒 <span id="cartCount">0</span></div>
+    <div>👤 &nbsp; 🛒 <span id="cartCount">{cartCounter}</span></div>
   </header>
+
+
+ <h2>You Search about: {search}</h2>
+  <h2>You click {cartCounter} on times {cartItems.length} </h2>
+  <h2>BRANDS :{product.map(p=>(p.brand)).join("-git  ")}</h2>
 
   <main>
     <section className="hero">
@@ -104,12 +183,14 @@ const Tech2 = () => {
 
 
 
-   {product.map((data)=>{
+   {filteredProducts.map((data)=>{
+    
     return(
 
     <ProductCard2
 
    key={data.id}
+    id={data.id}
     name={data.name}
     price={data.price}
     originalPrice={data.originalPrice}
@@ -117,7 +198,14 @@ const Tech2 = () => {
     rating={data.rating}
     image={data.image}
     isBestSeller={data.isBestSeller}
-  
+
+   onAddToCart={() => handleAddToCart(data)}
+    isWishListed={WishListed.includes(data.id)}
+    OnToggleWishList={() => handleToggleWishlist(data.id)}
+
+    serch={search}
+    
+   
 
         />
     );
@@ -155,6 +243,7 @@ const Tech2 = () => {
       <p>Better Tech. A Brighter Future.</p>
     </div>
   </footer> 
-    </>
+
+    </div>
   )}
   export default Tech2
