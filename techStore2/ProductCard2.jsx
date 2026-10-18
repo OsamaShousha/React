@@ -1,56 +1,56 @@
 
 
-import React from 'react'
 
+import React from 'react';
 
 
 const ProductCard2 = ({
-    name,
+ id, 
+name,
 price,
 originalPrice,
 discount,
 image,
 rating,
-isBestSeller
-}
+isBestSeller,
+
+isWishListed,
+
+OnToggleWishList,
+onAddToCart 
 
 
-) => {
+}) => {
 
   
 
 
   return (
     <div className='product-card'>
-        {/* Discount Badge */}
-
-        {discount && <span className='discount-badge'>{discount}</span>}
-
-        {/* Product Image */}
        
+        {discount && <span className='discount-badge'>{discount}</span>}
+        <button className={`WishListed ${isWishListed ? "active" : ""}`}
+        onClick={OnToggleWishList}>
+        
 
-
+        { isWishListed ? "❤️" : "🤍" }
+          </button>
 
        <div className="image-container">
         <img src={image} alt="" className="product-image" />
        </div>
 
-       {/* Content */}
-
        <div className="card-content">
         <h3 className="product-name">{name}</h3>
 
-        {/* Rating */}
         <div className="rating">
-            <span className="stars">⭐⭐⭐⭐⭐</span>
-        
-
+            <span className="stars">{"⭐".repeat(Math.floor(rating))}{"⚝".repeat(Math.floor(5-rating))}</span>
+            {/* <span className="stars">{"⚝".repeat(5-rating)}</span> */}
             <span className="rating-value">{rating}</span>
-            
-           { isBestSeller && <span className="bestseller-tag">{rating}</span>}
-
+           { isBestSeller && <span className="bestseller-tag">Best Seller</span>}
+        
         </div>
-   {/* Price */}
+  
         <div className="price-row">
              <span className="price">{price}</span>
              {originalPrice && (
@@ -58,9 +58,12 @@ isBestSeller
              )}
        </div>
 
-         {/* button */}
+       <button className="add-btn"
+       onClick={onAddToCart} >Add to Cart</button>
+
+       <button className="add-btn"
+       onClick={OnToggleWishList} >{isWishListed ? "In Wishlist ❤️" : "Add to Wishlist 🤍"}</button>
        
-       <button className="add-btn">Add to Cart</button>
        </div>
     </div>
   );
