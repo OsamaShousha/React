@@ -1,60 +1,108 @@
-
-
-
-const product =[
-    {
-        id:1,
-        name:"MacBook Air M2",
-        price:169999,
-       originalPrice:1999,
-       discount:"35% OFF",
-       rating:5.0,
-       image:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80",
-       isBestSeller:true
-    },
-
-    {
-            id:2,
-        name:"Apple iMac 27, 1TB, Reting 5K",
-        price:1699,
-       originalPrice:1999,
-       discount:"35% OFF",
-       rating:3.0,
-       image:"https://images.unsplash.com/photo-1603351154351-5e2d0600bb77?auto=format&fit=crop&w=400&q=80",
-       isBestSeller:true
-    },
-
-    {
-         id:3,
-        name:"iPhone 15 Pro",
-        price:169999,
-       originalPrice:1999,
-       discount:"35% OFF",
-       rating:4.9,
-      image:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80",
-       isBestSeller:false
-    },
-
-    {
-         id:4,
-        name:"Sony WH-1000XM5",
-        price:3999,
-       originalPrice:2099,
-       discount:"35% OFF",
-       rating:5.0,
-       image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=400&q=80",
-       isBestSeller:false
-    },
-
-      {
-         id:5,
-        name:"Sony WH-1000XM5",
-        price:3999,
-       originalPrice:2099,
-       discount:"35% OFF",
-       rating:5.0,
-       image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=400&q=80",
-       isBestSeller:false
-    } 
+const products = [
+  {
+    id: 1,
+    name: "MacBook Air M2, 13.6-inch",
+    price: 1099,
+    originalPrice: 1299,
+    discount: "15% OFF",
+    rating: 4.9,
+    image:
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80",
+    isBestSeller: true,
+    brand: "Apple",
+    category: "Laptops",
+  },
+  {
+    id: 2,
+    name: "Apple iMac 27\" 1TB Retina 5K",
+    price: 1699,
+    originalPrice: 1999,
+    discount: "15% OFF",
+    rating: 4.7,
+    image:
+      "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80",
+    isBestSeller: false,
+    brand: "Apple",
+    category: "Monitors",
+  },
+  {
+    id: 3,
+    name: "iPhone 15 Pro, 256GB Titanium",
+    price: 1099,
+    originalPrice: 1199,
+    discount: "8% OFF",
+    rating: 4.9,
+    image:
+      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=600&q=80",
+    isBestSeller: true,
+    brand: "Apple",
+    category: "Smartphones",
+  },
+  {
+    id: 4,
+    name: "Sony WH-1000XM5 Noise Canceling",
+    price: 349,
+    originalPrice: 399,
+    discount: "13% OFF",
+    rating: 4.8,
+    image:
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+    isBestSeller: true,
+    brand: "Sony",
+    category: "Headphones",
+  },
+  {
+    id: 5,
+    name: "Apple Watch Ultra 2, GPS + Cellular",
+    price: 749,
+    originalPrice: 799,
+    discount: "6% OFF",
+    rating: 4.8,
+    image:
+      "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80",
+    isBestSeller: false,
+    brand: "Apple",
+    category: "Smartwatches",
+  },
+  {
+    id: 6,
+    name: "iPad Pro 12.9\" M2 Wi-Fi",
+    price: 999,
+    originalPrice: 1099,
+    discount: "9% OFF",
+    rating: 4.7,
+    image:
+      "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=80",
+    isBestSeller: false,
+    brand: "Apple",
+    category: "Tablets",
+  },
+  {
+    id: 7,
+    name: "Sony Alpha A7 IV Mirrorless Camera",
+    price: 2299,
+    originalPrice: 2499,
+    discount: "8% OFF",
+    rating: 4.9,
+    image:
+      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80",
+    isBestSeller: false,
+    brand: "Sony",
+    category: "Cameras",
+  },
+  {
+    id: 8,
+    name: "PlayStation 5 DualSense Pro Bundle",
+    price: 549,
+    originalPrice: 599,
+    discount: "8% OFF",
+    rating: 4.8,
+    image:
+      "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=600&q=80",
+    isBestSeller: true,
+    brand: "Sony",
+    category: "Gaming",
+  },
 ];
-export default product
+
+export default products;
